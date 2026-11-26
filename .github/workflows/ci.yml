@@ -20,7 +20,7 @@ jobs:
     if: github.event.pull_request.draft != true
     strategy:
       matrix:
-        python-version: ['3.9', '3.10', '3.11', '3.12', '3.13']
+        python-version: ['3.9', '3.10', '3.11', '3.12', '3.13', '3.14', '3.15']
         graphql-core: ['3.2.6', '3.3.1']
         exclude:
           - python-version: '3.9'
@@ -61,4 +61,4 @@ jobs:
       uses: coverallsapp/github-action@v2
       with:
         parallel-finished: true
-        carryforward: "build-3.9-graphql-3.2.6,build-3.10-graphql-3.2.6,build-3.10-graphql-3.3.1,build-3.11-graphql-3.2.6,build-3.11-graphql-3.3.1,build-3.12-graphql-3.2.6,build-3.12-graphql-3.3.1,build-3.13-graphql-3.2.6,build-3.13-graphql-3.3.1"
+        carryforward: "build-3.9-graphql-3.2.6,build-3.10-graphql-3.2.6,build-3.10-graphql-3.3.1,build-3.11-graphql-3.2.6,build-3.11-graphql-3.3.1,build-3.12-graphql-3.2.6,build-3.12-graphql-3.3.1,build-3.13-graphql-3.2.6,build-3.13-graphql-3.3.1,build-3.14-graphql-3.2.6,build-3.14-graphql-3.3.1,build-3.15-graphql-3.2.6,build-3.15-graphql-3.3.1"

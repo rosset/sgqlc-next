@@ -216,9 +216,10 @@ def test_operation_gen_nested_interface():
     result_buff = StringIO()
     schema_name = ParsedSchemaName.parse_schema_name('.schema')
 
-    with StringIO(NESTED_INTERFACE_QUERY) as op_file, StringIO(
-        NESTED_INTERFACE_SCHEMA
-    ) as schema_file:
+    with (
+        StringIO(NESTED_INTERFACE_QUERY) as op_file,
+        StringIO(NESTED_INTERFACE_SCHEMA) as schema_file,
+    ):
         operation_gql = [Source(op_file.read(), 'op-gen.gql')]
         schema = load_schema(schema_file)
         gen = CodeGen(
